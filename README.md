@@ -75,6 +75,25 @@ Urban last-mile deliveries in Indian metros lose money on two avoidable problems
 
 ## 3. System Architecture
 
+### Overview, Hero KPI & Four-Plan Comparison (`simulated data, seed 42`, `rain`)
+![DropWise Overview KPI and Four-Plan Table](docs/screenshots/overview-kpi.png)
+
+### Mid-Morning Re-Plan & Wave-Colored Before/After Diff Map
+![DropWise Mid-Morning Re-Plan and Wave-Colored Diff Map](docs/screenshots/replan-diff-map.png)
+
+### Signed 4-Term Cost Waterfall & Pincode Risk Leaderboard
+![DropWise Cost Waterfall and Pincode Risk Leaderboard](docs/screenshots/waterfall-risk.png)
+
+### Failure Prediction, Top-3 SHAP Reasons & 3 Net-Positive Actions
+![DropWise Interventions and All-Orders SHAP Table](docs/screenshots/interventions-shap.png)
+
+### API-Only Operations Assistant (Zero External Calls)
+![DropWise API-Only Operations Assistant](docs/screenshots/ops-assistant.png)
+
+---
+
+## 3. System Architecture
+
 ```mermaid
 flowchart TB
     subgraph INPUT["Data Layer (Zero External APIs at Runtime)"]
@@ -311,9 +330,7 @@ Dropwise-Last-Mile-Optimisation/
 ├── docs/
 │   ├── screenshots/             # Live UI screenshots shown above
 │   ├── benchmark.md / .json     # Auto-generated 5-seed + 200-week MC results
-│   ├── assumptions.md           # Modeling assumptions, prices & fallbacks
-│   ├── demo-script.md           # 3-minute live demo + 8 judge Q&As
-│   └── pitch.md                 # 5-slide pitch narrative
+│   └── assumptions.md           # Modeling assumptions, prices & fallbacks
 ├── docker-compose.yml
 └── Makefile
 ```

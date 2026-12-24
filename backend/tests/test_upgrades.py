@@ -187,6 +187,5 @@ def test_item_09_sector_fallback_never_drops_orders():
 def test_item_10_docs_and_benchmark_cli():
     root = Path(__file__).resolve().parent.parent.parent
     assert (root / "docs" / "benchmark.md").exists()
-    assert (root / "docs" / "demo-script.md").exists()
     assert (root / "docs" / "assumptions.md").exists()
     assert (root / "README.md").exists()
