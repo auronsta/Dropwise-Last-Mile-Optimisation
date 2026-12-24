@@ -15,6 +15,10 @@
 
 **Team:** **Anurag Kumar Singh** (Team Leader) · **Prakhar Gupta** (Team Member)
 
+[![Watch DropWise Walkthrough on YouTube](docs/screenshots/youtube-thumbnail.jpg)](https://youtu.be/I2ZkJkeK9Gk)
+
+**[▶ Watch the Full Walkthrough Video on YouTube](https://youtu.be/I2ZkJkeK9Gk)**
+
 </div>
 
 ---
