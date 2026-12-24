@@ -1,10 +1,12 @@
 {
   "services": {
     "frontend": {
-      "root": "frontend/"
+      "root": "frontend/",
+      "framework": "nextjs"
     },
     "backend": {
       "root": ".",
+      "framework": "container",
       "runtime": "container",
       "entrypoint": "backend/Dockerfile.vercel"
     }
