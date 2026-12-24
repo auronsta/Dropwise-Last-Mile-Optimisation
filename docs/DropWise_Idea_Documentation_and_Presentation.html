@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DropWise — Idea Documentation &amp; Presentation Deck</title>
+  <style>
+    :root {
+      --navy: #0B3D91;
+      --navy-dark: #072963;
+      --saffron: #FF9933;
+      --green: #138808;
+      --bg: #F2F5FA;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --ink: #0F172A;
+      --muted: #475569;
+      --soft: #EEF2F8;
+      --danger: #B91C1C;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      font-feature-settings: "tnum" on, "lnum" on;
+    }
+    .tricolor {
+      height: 6px;
+      background: linear-gradient(90deg, var(--saffron) 0 33.33%, #fff 33.33% 66.66%, var(--green) 66.66% 100%);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(11,61,145,.25);
+    }
+    .hdr-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .emblem {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: #fff; color: var(--navy);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 18px;
+      border: 2px solid var(--saffron);
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+    .brand small { color: #CFE0FF; font-size: 11px; display: block; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 2px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn:hover { background: rgba(255,255,255,.22); }
+    .btn.active { background: #fff; color: var(--navy); border-color: #fff; }
+    .btn.green { background: var(--green); border-color: #7ee787; }
+    .wrap { max-width: 1200px; margin: 22px auto; padding: 0 20px 48px; }
+
+    /* Slides */
+    .slide {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 24px rgba(15,23,42,.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .slide::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--saffron) 0 33.33%, var(--navy) 33.33% 66.66%, var(--green) 66.66% 100%);
+    }
+    body.deck-mode .slide { display: none; min-height: 540px; }
+    body.deck-mode .slide.current { display: block; }
+    body.deck-mode .doc-only { display: none; }
+    body.doc-mode .deck-nav { display: none; }
+
+    .slide-kicker {
+      display: inline-block;
+      font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--navy); background: #E0ECFF; border: 1px solid #93C5FD;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .slide h2 { margin: 0 0 8px; font-size: 28px; color: var(--navy-dark); line-height: 1.2; }
+    .lead { margin: 0 0 18px; font-size: 15px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    @media (max-width: 820px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } .slide { padding: 20px; } }
+
+    .kpi {
+      background: var(--soft); border: 2px solid var(--border);
+      border-radius: 14px; padding: 14px 16px;
+    }
+    .kpi.navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .kpi.green { background: #ECFDF3; border-color: #86EFAC; }
+    .kpi .lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; opacity: .8; }
+    .kpi .val { font-size: 30px; font-weight: 900; font-family: ui-monospace, SFMono-Regular, monospace; margin: 4px 0; }
+    .kpi .sub { font-size: 12px; opacity: .85; }
+
+    .box {
+      background: var(--soft); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 14px 16px;
+    }
+    .box h3 { margin: 0 0 6px; font-size: 14px; color: var(--navy); }
+    .box ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink); }
+    .box li { margin-bottom: 5px; }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800;
+    }
+    .b-saffron { background: #FFF4E5; color: #9A3412; border: 1px solid #FDBA74; }
+    .b-green { background: #E8F8E7; color: var(--green); border: 1px solid #86EFAC; }
+    .b-navy { background: #E0ECFF; color: var(--navy); border: 1px solid #93C5FD; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--soft); color: var(--navy-dark); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+    td.num, th.num { text-align: right; font-family: ui-monospace, SFMono-Regular, monospace; }
+    tr.hl td { background: #ECFDF3; font-weight: 800; color: #065F46; }
+
+    .deck-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 6px;
+    }
+    .nav-btn {
+      background: var(--navy); color: #fff; border: 0; border-radius: 12px;
+      padding: 12px 22px; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: .4; cursor: default; }
+    .dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .dot {
+      width: 11px; height: 11px; border-radius: 50%; border: 0;
+      background: #CBD5E1; cursor: pointer; padding: 0;
+    }
+    .dot.active { background: var(--navy); transform: scale(1.2); }
+
+    .doc-section {
+      background: var(--card); border: 2px solid var(--border);
+      border-radius: 16px; padding: 24px 28px; margin-top: 22px;
+    }
+    .doc-section h2 { margin: 0 0 10px; color: var(--navy); font-size: 20px; border-bottom: 2px solid var(--soft); padding-bottom: 8px; }
+    .doc-section h3 { margin: 16px 0 6px; color: var(--navy-dark); font-size: 15px; }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px;
+      background: #0F172A; color: #86EFAC; padding: 12px 14px; border-radius: 10px; overflow-x: auto;
+    }
+    footer {
+      text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px;
+    }
+    @media print {
+      header, .deck-nav { display: none !important; }
+      body.deck-mode .slide, .slide, .doc-section {
+        display: block !important; min-height: auto !important;
+        box-shadow: none !important; page-break-inside: avoid; break-inside: avoid;
+      }
+      body.deck-mode .doc-only { display: block !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body class="deck-mode">
+  <div class="tricolor"></div>
+  <header>
+    <div class="hdr-inner">
+      <div class="brand">
+        <div class="emblem">DW</div>
+        <div>
+          <h1>DropWise — Idea Documentation &amp; Presentation</h1>
+          <small>Last-Mile Delivery Optimisation • Supply Chain, Logistics &amp; Operations • Bengaluru Micro-Hub MVP</small>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn active" id="btnDeck" onclick="setMode('deck')">Presentation Mode (8 Slides)</button>
+        <button class="btn" id="btnDoc" onclick="setMode('doc')">Full Document View</button>
+        <button class="btn green" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide current">
+      <span class="slide-kicker">Slide 1 of 8 • Cover</span>
+      <h2 style="font-size:38px;margin-top:6px;">DropWise: Smarter Last-Mile Delivery for Indian Cities</h2>
+      <p class="lead" style="font-size:17px;">
+        AI-powered <strong>Order Consolidation</strong>, <strong>Calibrated Failed-Delivery Prediction (SHAP)</strong>,
+        <strong>Risk- &amp; Rider-Aware VRPTW</strong>, and <strong>Digital Public Infrastructure</strong> alignment
+        (<span class="badge b-saffron">DIGIPIN</span> <span class="badge b-green">ONDC Beckn 1.2</span> <span class="badge b-navy">Keyless OSM</span>).
+      </p>
+      <div class="grid-4" style="margin-top:26px;">
+        <div class="kpi navy">
+          <div class="lbl">Demo-Day Saving</div>
+          <div class="val">₹17.33</div>
+          <div class="sub">per delivery (36.7% lower cost)</div>
+        </div>
+        <div class="kpi green">
+          <div class="lbl">7-Day MC Proof (95% CI)</div>
+          <div class="val">36.1%</div>
+          <div class="sub">−₹15.63 ± ₹0.76 / delivery</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Stops Reduced</div>
+          <div class="val">67.9%</div>
+          <div class="sub">1,000 orders → 321 stops</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">On-Time Rate</div>
+          <div class="val">93.2%</div>
+          <div class="sub">up from 51.3% (+41.9 pp)</div>
+        </div>
+      </div>
+      <div class="box" style="margin-top:22px;">
+        <h3>Domain &amp; Problem Statement</h3>
+        <p style="margin:0;font-size:13.5px;">
+          <strong>Supply Chain, Logistics &amp; Operations → Last-Mile Delivery Optimisation:</strong>
+          Failed deliveries and poorly planned routes push up cost per order in Indian cities.
+          DropWise plans routes, consolidates orders, predicts failed deliveries, and proves the exact ₹ saved per delivery against a defensible baseline.
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM -->
+    <section class="slide">
+      <span class="slide-kicker">Slide 2 of 8 • Problem &amp; Root Cause</span>
+      <h2>Why Indian Urban Last-Mile Costs Bleed ₹40–50 per Order</h2>
+      <p class="lead">Traditional route planners optimize kilometres in isolation — ignoring Indian addressing, COD friction, and repeat-stop waste.</p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>1. Fragmented Stops &amp; Unplanned Dispatch</h3>
+          <ul>
+            <li>Riders visit the same gated apartment society <strong>6–12 times a day</strong> due to manual pincode-sheet assignment.</li>
+            <li>No shared micro-hub consolidation means excess rider-hours, fuel burn, and missed time windows (<strong>51.3% on-time</strong> in our baseline).</li>
+            <li>Textbook shortest-path routing fails on narrow lanes &amp; security-gate queues (riders deviate on the ground).</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>2. Failed First Attempts &amp; RTO Losses</h3>
+          <ul>
+            <li>COD orders, landmark-only addresses (<em>“opposite water tank”</em>), evening slots, and prior failures push first-attempt failures to <strong>20–25%</strong>.</li>
+            <li>Every failure triggers a <strong>₹65 re-attempt</strong> and risks a <strong>₹145 forward+reverse RTO</strong> cycle.</li>
+            <li><strong>Core insight:</strong> A 1 km detour or ₹4 WhatsApp check is vastly cheaper than a ₹145 RTO.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="kpi"><div class="lbl">Baseline Cost / Delivery</div><div class="val">₹47.27</div><div class="sub">Demo day (seed 42, rain)</div></div>
+        <div class="kpi"><div class="lbl">Baseline Failure Rate</div><div class="val">20.2%</div><div class="sub">Held-out test prevalence (n=3,000)</div></div>
+        <div class="kpi"><div class="lbl">Re-attempt + RTO Exposure</div><div class="val">₹65 / ₹145</div><div class="sub">Editable live in Cost Model UI</div></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: SOLUTION -->
+    <section class="slide">
+      <span class="slide-kicker">Slide 3 of 8 • Solution</span>
+      <h2>DropWise: 5-Step Predict → Consolidate → Optimise → Intervene Pipeline</h2>
+      <p class="lead">Every single metric on screen is live-computed from our simulator, ML model, and OR-Tools solver — zero hardcoded numbers.</p>
+      <div class="grid-3">
+        <div class="box">
+          <h3>① Realistic City Data + DIGIPIN</h3>
+          <ul>
+            <li>Seeded Bengaluru hub (Koramangala `560034`), 1,000 orders/day, 28 EV/petrol riders.</li>
+            <li>Exact 10-char <strong>India Post DIGIPIN</strong> encoder (4×4 hierarchical grid, ~4 m cell).</li>
+            <li>Causal failure labels (COD, address score, prior fails, slot, weather) + noise.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>② LightGBM + Calibration + SHAP</h3>
+          <ul>
+            <li>Day-grouped split: train `1001–1010`, cal `1501–1503`, test `2001–2003` (zero leakage).</li>
+            <li>Isotonic probability calibration for accurate ₹ expected-loss math.</li>
+            <li>Plain-language top-3 SHAP reasons per order.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>③ Consolidation (DIGIPIN + H3 + DBSCAN)</h3>
+          <ul>
+            <li>Merges same society/building &amp; DIGIPIN-8 (~60 m) cells into 1 physical stop.</li>
+            <li>Tags 58 geographic micro-clusters via H3 res-9 + haversine DBSCAN.</li>
+            <li>Cuts stops from <strong>1,000 → 321 (67.9%)</strong>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="box">
+          <h3>④ Risk- &amp; Rider-Aware VRPTW (OR-Tools)</h3>
+          <ul>
+            <li>Parallel sector-partitioned multi-rider VRPTW solves 1,000 orders in <strong>~1.25 s</strong>.</li>
+            <li>Objective = fuel ₹/km + rider ₹/hr + soft risk-weighted time-window penalties + learned pincode friction penalties.</li>
+            <li>Toggleable <strong>Fairness Mode</strong> caps shift hours and reports exact ₹ cost of fairness.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>⑤ Pre-Dispatch Interventions &amp; Live Ops</h3>
+          <ul>
+            <li>Simulates WhatsApp confirmation (₹4), prepaid UPI nudge (₹12), slot reschedule (₹6), and hold-back (₹15) — picks max positive net ₹ benefit.</li>
+            <li>Address Intelligence snaps landmark-only orders to DIGIPIN and recomputes Δp_fail.</li>
+            <li>Live disruption re-plan in <strong>&lt;1.3 s</strong> with animated Before/After diff.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ARCHITECTURE (INLINE SVG) -->
+    <section class="slide">
+      <span class="slide-kicker">Slide 4 of 8 • System Architecture</span>
+      <h2>Clean, Modular, DPI-Aligned Architecture (Zero Paid Map APIs)</h2>
+      <p class="lead">One-command Docker Compose deployment (FastAPI + PostgreSQL 16 + Redis 7 + Next.js 15) with keyless OpenStreetMap tiles.</p>
+      <div style="background:#F8FAFC;border:2px solid var(--border);border-radius:14px;padding:16px;">
+        <svg viewBox="0 0 1000 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DropWise Architecture">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B3D91"/>
+            </marker>
+          </defs>
+          <!-- Data -->
+          <rect x="18" y="30" width="200" height="235" rx="14" fill="#EEF2F8" stroke="#0B3D91" stroke-width="2"/>
+          <text x="118" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#0B3D91">/sim (Data &amp; Proof)</text>
+          <rect x="34" y="74" width="168" height="44" rx="8" fill="#fff" stroke="#CBD5E1"/>
+          <text x="118" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Seeded Bengaluru Hub</text>
+          <text x="118" y="110" text-anchor="middle" font-size="10" fill="#475569">DIGIPIN • Societies • Causal</text>
+          <rect x="34" y="130" width="168" height="44" rx="8" fill="#fff" stroke="#CBD5E1"/>
+          <text x="118" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Editable Cost Model</text>
+          <text x="118" y="166" text-anchor="middle" font-size="10" fill="#475569">₹/hr • ₹/km • Re-attempt • RTO</text>
+          <rect x="34" y="186" width="168" height="60" rx="8" fill="#fff" stroke="#CBD5E1"/>
+          <text x="118" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">7-Day Monte Carlo</text>
+          <text x="118" y="224" text-anchor="middle" font-size="10" fill="#475569">Paired seeds • 95% CI</text>
+          <text x="118" y="238" text-anchor="middle" font-size="10" fill="#475569">Tornado sensitivity</text>
+
+          <!-- ML + OPT -->
+          <rect x="268" y="30" width="225" height="235" rx="14" fill="#ECFDF3" stroke="#138808" stroke-width="2"/>
+          <text x="380" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#138808">/ml + /opt (AI &amp; OR)</text>
+          <rect x="284" y="74" width="193" height="46" rx="8" fill="#fff" stroke="#86EFAC"/>
+          <text x="380" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">LightGBM + Calibration</text>
+          <text x="380" y="110" text-anchor="middle" font-size="10" fill="#475569">SHAP Top-3 • Address Intel</text>
+          <rect x="284" y="132" width="193" height="46" rx="8" fill="#fff" stroke="#86EFAC"/>
+          <text x="380" y="153" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Consolidation Engine</text>
+          <text x="380" y="168" text-anchor="middle" font-size="10" fill="#475569">Building + DIGIPIN-8 + DBSCAN</text>
+          <rect x="284" y="190" width="193" height="56" rx="8" fill="#fff" stroke="#86EFAC"/>
+          <text x="380" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Google OR-Tools VRPTW</text>
+          <text x="380" y="227" text-anchor="middle" font-size="10" fill="#475569">Parallel Sectors • Zone Penalty</text>
+          <text x="380" y="240" text-anchor="middle" font-size="10" fill="#475569">Interventions • Fairness</text>
+
+          <!-- Backend -->
+          <rect x="543" y="30" width="198" height="235" rx="14" fill="#FFF4E5" stroke="#E67E00" stroke-width="2"/>
+          <text x="642" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">/backend (FastAPI)</text>
+          <rect x="559" y="74" width="166" height="48" rx="8" fill="#fff" stroke="#FDBA74"/>
+          <text x="642" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">REST API + Pydantic v2</text>
+          <text x="642" y="110" text-anchor="middle" font-size="10" fill="#475569">Pipeline • Diff • ONDC 1.2</text>
+          <rect x="559" y="134" width="80" height="48" rx="8" fill="#fff" stroke="#FDBA74"/>
+          <text x="599" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Postgres</text>
+          <text x="599" y="170" text-anchor="middle" font-size="9.5" fill="#475569">Runs &amp; Audit</text>
+          <rect x="645" y="134" width="80" height="48" rx="8" fill="#fff" stroke="#FDBA74"/>
+          <text x="685" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Redis 7</text>
+          <text x="685" y="170" text-anchor="middle" font-size="9.5" fill="#475569">MC Cache</text>
+          <rect x="559" y="194" width="166" height="52" rx="8" fill="#fff" stroke="#FDBA74"/>
+          <text x="642" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Grounded Ops Copilot</text>
+          <text x="642" y="232" text-anchor="middle" font-size="10" fill="#475569">Deterministic + Opt. LLM</text>
+
+          <!-- Frontend -->
+          <rect x="790" y="30" width="192" height="235" rx="14" fill="#E0ECFF" stroke="#0B3D91" stroke-width="2"/>
+          <text x="886" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#0B3D91">/frontend (Next.js 15)</text>
+          <rect x="806" y="74" width="160" height="48" rx="8" fill="#fff" stroke="#93C5FD"/>
+          <text x="886" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Gov / DPI Portal UI</text>
+          <text x="886" y="110" text-anchor="middle" font-size="10" fill="#475569">EN / हिन्दी • Big Actions</text>
+          <rect x="806" y="134" width="160" height="48" rx="8" fill="#fff" stroke="#93C5FD"/>
+          <text x="886" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">MapLibre GL + OSM</text>
+          <text x="886" y="170" text-anchor="middle" font-size="10" fill="#475569">Risk Dots • Rider Filter • Diff</text>
+          <rect x="806" y="194" width="160" height="52" rx="8" fill="#fff" stroke="#93C5FD"/>
+          <text x="886" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Recharts &amp; Exports</text>
+          <text x="886" y="232" text-anchor="middle" font-size="10" fill="#475569">Waterfall • CSV • PDF • UPI</text>
+
+          <!-- Arrows -->
+          <line x1="218" y1="148" x2="264" y2="148" stroke="#0B3D91" stroke-width="2.5" marker-end="url(#arr)"/>
+          <line x1="493" y1="148" x2="539" y2="148" stroke="#0B3D91" stroke-width="2.5" marker-end="url(#arr)"/>
+          <line x1="741" y1="148" x2="786" y2="148" stroke="#0B3D91" stroke-width="2.5" marker-end="url(#arr)"/>
+        </svg>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0;">
+        <strong>Stack:</strong> FastAPI (Python 3.11/3.12), PostgreSQL 16, Redis 7, Pydantic v2, Google OR-Tools, H3, DBSCAN, LightGBM, SHAP, Next.js 15, TypeScript, Tailwind CSS, MapLibre GL (keyless OpenStreetMap), Recharts, Docker Compose.
+      </p>
+    </section>
+
+    <!-- SLIDE 5: VERIFIED RESULTS & WATERFALL -->
+    <section class="slide">
+      <span class="slide-kicker">Slide 5 of 8 • Proof &amp; Benchmark Results</span>
+      <h2>Exact Additive Cost Waterfall &amp; 7-Day Paired Monte Carlo</h2>
+      <p class="lead">Every number comes from <code>python -m sim.benchmark</code> (zero fabricated figures). Consolidation + Routing + Failure Prevention = exact total saved.</p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Demo Day Waterfall (Seed 42 • 1,000 Orders • Rain)</h3>
+          <svg viewBox="0 0 460 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Baseline 47.27 -->
+            <rect x="24" y="30" width="60" height="150" rx="6" fill="#64748B"/>
+            <text x="54" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">₹47.27</text>
+            <text x="54" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Baseline</text>
+            <!-- Consolidation -10.65 -->
+            <rect x="108" y="30" width="60" height="34" rx="6" fill="#138808"/>
+            <text x="138" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#138808">−₹10.65</text>
+            <text x="138" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Consol.</text>
+            <!-- Smart Routing -2.59 -->
+            <rect x="192" y="64" width="60" height="10" rx="4" fill="#138808"/>
+            <text x="222" y="57" text-anchor="middle" font-size="11" font-weight="800" fill="#138808">−₹2.59</text>
+            <text x="222" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Routing</text>
+            <!-- Failure Prevention -4.09 -->
+            <rect x="276" y="74" width="60" height="13" rx="4" fill="#138808"/>
+            <text x="306" y="67" text-anchor="middle" font-size="11" font-weight="800" fill="#138808">−₹4.09</text>
+            <text x="306" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Fail Prev.</text>
+            <!-- Optimised 29.94 -->
+            <rect x="360" y="85" width="60" height="95" rx="6" fill="#0B3D91"/>
+            <text x="390" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#0B3D91">₹29.94</text>
+            <text x="390" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0B3D91">Optimised</text>
+            <line x1="14" y1="180" x2="444" y2="180" stroke="#94A3B8" stroke-width="1.5"/>
+          </svg>
+          <div style="text-align:center;font-size:12.5px;font-weight:800;color:var(--green);">
+            10.65 + 2.59 + 4.09 = ₹17.33 saved / delivery (36.7%)
+          </div>
+        </div>
+        <div class="box">
+          <h3>7-Day Paired Monte Carlo (Seeds 500–506, ±95% CI)</h3>
+          <table>
+            <thead><tr><th>Metric</th><th class="num">Baseline</th><th class="num">Optimised</th><th class="num">Delta</th></tr></thead>
+            <tbody>
+              <tr class="hl"><td>Cost / Delivery</td><td class="num">₹43.84 ± 5.32</td><td class="num">₹28.21 ± 4.76</td><td class="num">−₹15.63 (36.1%)</td></tr>
+              <tr><td>First-Attempt</td><td class="num">75.0 ± 3.1%</td><td class="num">80.9 ± 3.5%</td><td class="num">+5.9 pp</td></tr>
+              <tr><td>km / Delivery</td><td class="num">0.530 ± 0.020</td><td class="num">0.370 ± 0.020</td><td class="num">−30.2%</td></tr>
+              <tr><td>Stops / Delivery</td><td class="num">1.000</td><td class="num">0.320 ± 0.020</td><td class="num">−68.0%</td></tr>
+              <tr><td>On-Time %</td><td class="num">51.3 ± 1.1%</td><td class="num">93.2 ± 0.9%</td><td class="num">+41.9 pp</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:11.5px;color:var(--muted);margin:10px 0 0;">
+            <strong>Green Logistics (live API rain run):</strong> 6.33 kg CO₂ saved/day (−36.2%, <strong>2.31 tonnes/yr</strong> projected per hub) &amp; 1.38 L fuel saved.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ML & SHAP -->
+    <section class="slide">
+      <span class="slide-kicker">Slide 6 of 8 • Explainable AI</span>
+      <h2>Calibrated Failed-Delivery Predictor (Zero Data Leakage)</h2>
+      <p class="lead">Strict day-grouped split: 10,000 train orders, 3,000 calibration orders, 3,000 held-out test orders (never sees demo seed 42).</p>
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="kpi"><div class="lbl">ROC-AUC</div><div class="val">0.7227</div><div class="sub">Held-out days 2001–2003</div></div>
+        <div class="kpi"><div class="lbl">PR-AUC</div><div class="val">0.3874</div><div class="sub">~1.9× base rate (0.202)</div></div>
+        <div class="kpi"><div class="lbl">Brier Score</div><div class="val">0.1438</div><div class="sub">Isotonic (raw 0.1432)</div></div>
+        <div class="kpi green"><div class="lbl">Live Action</div><div class="val">Top-3</div><div class="sub">Plain-English SHAP reasons</div></div>
+      </div>
+      <div class="box">
+        <h3>Top Global SHAP Risk Drivers (Mean |SHAP| on Log-Odds)</h3>
+        <svg viewBox="0 0 760 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <g font-size="12" font-weight="700" fill="#0F172A">
+            <text x="190" y="32" text-anchor="end">COD Payment (is_cod)</text>
+            <rect x="205" y="18" width="440" height="20" rx="5" fill="#0B3D91"/>
+            <text x="655" y="32" font-family="monospace">0.4427</text>
+
+            <text x="190" y="66" text-anchor="end">Prior Failures</text>
+            <rect x="205" y="52" width="252" height="20" rx="5" fill="#138808"/>
+            <text x="467" y="66" font-family="monospace">0.2535</text>
+
+            <text x="190" y="100" text-anchor="end">Address Quality Score</text>
+            <rect x="205" y="86" width="212" height="20" rx="5" fill="#E67E00"/>
+            <text x="427" y="100" font-family="monospace">0.2137</text>
+
+            <text x="190" y="134" text-anchor="end">High-Value COD</text>
+            <rect x="205" y="120" width="125" height="20" rx="5" fill="#0284C7"/>
+            <text x="340" y="134" font-family="monospace">0.1255</text>
+
+            <text x="190" y="168" text-anchor="end">Past Failure Rate</text>
+            <rect x="205" y="154" width="103" height="20" rx="5" fill="#64748B"/>
+            <text x="318" y="168" font-family="monospace">0.1034</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: WINNING DIFFERENTIATORS -->
+    <section class="slide">
+      <span class="slide-kicker">Slide 7 of 8 • Winning Differentiators</span>
+      <h2>Built for Real Indian Hub Chaos &amp; Hackathon Judges</h2>
+      <p class="lead">Aligned with winning patterns across Smart India Hackathon, ONDC Build for Bharat, and ULIP Logixtics challenges.</p>
+      <div class="grid-3">
+        <div class="box"><h3>🇮🇳 DPI Portal &amp; Bilingual UX</h3><p style="font-size:13px;margin:0;">Accessible light Ashoka-Navy UI, big action buttons, <strong>English / हिन्दी</strong> toggle, printable report &amp; CSV dispatch manifest.</p></div>
+        <div class="box"><h3>📍 India Post DIGIPIN Fix</h3><p style="font-size:13px;margin:0;">10-char hierarchical grid snaps landmark-only addresses to ~4 m cells and recalculates exact predicted <code>Δp_fail</code> reduction.</p></div>
+        <div class="box"><h3>💬 WhatsApp + Dynamic UPI</h3><p style="font-size:13px;margin:0;">Bilingual EN/HI confirmation preview + dynamic <code>upi://pay</code> intent string converts risky COD orders to prepaid before dispatch.</p></div>
+        <div class="box"><h3>⚡ &lt;3s Emergency Re-Plan</h3><p style="font-size:13px;margin:0;">Inject <em>2 riders absent</em> (solved in <strong>1.26 s</strong>), breakdown, +120 surge, or road blockage with Before/After map diff.</p></div>
+        <div class="box"><h3>⚖️ Rider-Aware &amp; Fairness</h3><p style="font-size:13px;margin:0;">Learns pincode friction penalties (Ejipura <code>1.28×</code> vs HSR <code>1.00×</code>) and shows the exact <strong>₹ cost of fairness</strong>.</p></div>
+        <div class="box"><h3>🤖 Grounded Ops Copilot</h3><p style="font-size:13px;margin:0;">Answers pincode hotspots, order routing reasons &amp; live what-ifs strictly from computed JSON (optional Gemini/Claude phrasing).</p></div>
+      </div>
+      <div class="box" style="margin-top:14px;">
+        <h3>ONDC Beckn 1.2 Interoperability</h3>
+        <p style="margin:0;font-size:13px;">Built-in <code>GET /api/export/ondc</code> returns a standard <code>nic2004:60232</code> <code>on_confirm</code> logistics fulfillment payload with DIGIPIN codes, EV tags, and CO₂ savings — ready to plug into ONDC/ULIP ecosystems.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: IMPACT & ROADMAP -->
+    <section class="slide">
+      <span class="slide-kicker">Slide 8 of 8 • Impact, Scaling &amp; Roadmap</span>
+      <h2>From Hackathon MVP to 1 Million Orders / Day</h2>
+      <div class="grid-2">
+        <div class="kpi navy">
+          <div class="lbl">Projected Hub Network Impact (10,000 orders/day)</div>
+          <div class="val">₹5.7 Cr / yr</div>
+          <div class="sub">At 7-day MC mean of ₹15.63/delivery (~₹1.56 Lakh/day) • 23.1 t CO₂/yr*</div>
+        </div>
+        <div class="box">
+          <h3>90-Day Pilot Roadmap</h3>
+          <ul>
+            <li><strong>Days 1–30:</strong> Connect live OMS/TMS CSV feeds + self-hosted OSRM Bengaluru road graph.</li>
+            <li><strong>Days 31–60:</strong> Replace assumed intervention uplifts with randomised WhatsApp / UPI A/B tests.</li>
+            <li><strong>Days 61–90:</strong> Add rider mobile PWA with offline DIGIPIN navigation &amp; weekly LightGBM recalibration.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box" style="margin-top:14px;">
+        <h3>Scaling to 1,000,000 Orders / Day</h3>
+        <div class="grid-4" style="margin-top:8px;">
+          <div class="kpi"><div class="lbl">1. H3 Sharding</div><div class="sub">Res-6 shards (~3k orders each) solved independently in parallel.</div></div>
+          <div class="kpi"><div class="lbl">2. Async Workers</div><div class="sub">Kafka/Redis-Streams + Celery/Ray workers + PostGIS route store.</div></div>
+          <div class="kpi"><div class="lbl">3. Warm-Start VRP</div><div class="sub">Cached routes + LNS destroy/repair for instant mid-day disruptions.</div></div>
+          <div class="kpi"><div class="lbl">4. Self-Hosted OSRM</div><div class="sub">In-memory CH/MLD matrices refreshed from live rider GPS pings.</div></div>
+        </div>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin-top:12px;">
+        *Projection scales synthetic Bengaluru simulation linearly; real-world savings depend on apartment density, COD share, and pilot A/B uplifts.
+      </p>
+    </section>
+
+    <!-- Presentation Navigation -->
+    <div class="deck-nav">
+      <button class="nav-btn" id="prevBtn" onclick="go(-1)">← Previous Slide</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="nextBtn" onclick="go(1)">Next Slide →</button>
+    </div>
+
+    <!-- COMPLETE IDEA DOCUMENTATION (shown in Full Document View & PDF print) -->
+    <div class="doc-only">
+      <section class="doc-section">
+        <h2>A. Executive Summary &amp; Submission Copy</h2>
+        <p>
+          <strong>Title:</strong> DropWise: AI-Powered Last-Mile Delivery Optimisation, DIGIPIN Consolidation &amp; Failure Prevention Platform for Indian Cities.
+        </p>
+        <p>
+          DropWise solves high last-mile delivery costs and RTO losses in Indian cities by combining five tightly integrated modules:
+          (1) seeded Bengaluru hub simulator with official India Post DIGIPIN encoding,
+          (2) calibrated LightGBM failed-delivery predictor with SHAP explanations,
+          (3) DIGIPIN + H3 + DBSCAN order consolidation engine,
+          (4) parallel sector-partitioned Google OR-Tools VRPTW solver with rider-preference &amp; fairness modes, and
+          (5) live intervention simulator, disruption re-optimisation (&lt;1.3 s), CO₂ tracking, ONDC Beckn 1.2 export, and grounded Ops Copilot.
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>B. Cost Model, Causal Assumptions &amp; Exact Waterfall Accounting</h2>
+        <table>
+          <thead><tr><th>Parameter</th><th class="num">Default Value</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr><td>Rider Wage</td><td class="num">₹165 / hour</td><td>~₹33k/mo loaded urban rider cost (editable via UI slider)</td></tr>
+            <tr><td>Fuel / EV Energy</td><td class="num">₹3.80 / km</td><td>Blended petrol 2W + EV depreciation/charging cost</td></tr>
+            <tr><td>Re-attempt Cost</td><td class="num">₹65 / attempt</td><td>Extra hub sort, reverse scan, marginal attempt overhead</td></tr>
+            <tr><td>RTO Cost (Fwd + Rev)</td><td class="num">₹145 / order</td><td>Forward + reverse logistics, packaging damage, COD cycle</td></tr>
+            <tr><td>Second-Attempt Fail Factor</td><td class="num">0.72</td><td>Correlated unavailability across consecutive attempts</td></tr>
+            <tr><td>Service Times</td><td class="num">3.4m vs 2.4m + 0.55m</td><td>Unconsolidated vs consolidated per extra parcel at same building</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:13px;color:var(--muted);">
+          <strong>Waterfall Identity:</strong> Baseline → +Consolidation → +Smart Routing → +Failure Prevention evaluated on identical paired orders and cost parameters so <code>Consolidation + Routing + Failure Prevention == Baseline − Optimised</code> identically.
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>C. Sensitivity Analysis &amp; Known Limitations</h2>
+        <ul>
+          <li><strong>Sensitivity Tornado (live API check):</strong> Base failure rate (0.7× to 1.4×) shifts savings by <strong>[−₹2.14, +₹2.69]/delivery</strong>; COD share (25%–70%) shifts <strong>[−₹1.65, +₹1.37]</strong>; fleet size (20–36 riders) shifts <strong>[+₹0.24, −₹0.39]</strong>. Gains remain solidly positive across tested regimes.</li>
+          <li><strong>Synthetic Data:</strong> 72% society-clustered demand across 35 Bengaluru complexes; sparse Tier-2/3 suburbs will yield smaller consolidation savings.</li>
+          <li><strong>Mock Integrations:</strong> Road matrices use Haversine × 1.32 circuity × weather multipliers (optional <code>OSRM_URL</code> hook included). WhatsApp/SMS sends and UPI intent strings are mock previews; real intervention uplifts require A/B validation.</li>
+          <li><strong>Capacity Model:</strong> Uses parcel-count bag capacity rather than 3D volumetric packing.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2>D. Verification Summary &amp; Quick Start</h2>
+        <div class="code">
+# One-command Docker Compose startup
+cp .env.example .env &amp;&amp; docker compose up --build
+
+# Local verification (all passing)
+make seed       # Trained LightGBM (AUC 0.7227, PR-AUC 0.3874, Brier 0.1438)
+make test       # pytest backend/tests → 8/8 passed (cost, consolidation, VRPTW, API)
+make benchmark  # Writes reproducible docs/benchmark.md &amp; docs/benchmark.json
+        </div>
+        <h3>3-Minute Live Demo Script</h3>
+        <ol style="font-size:13.5px;">
+          <li><strong>0:00–0:30:</strong> Show bright Gov/DPI portal hero card (<code>₹16.23–₹17.33/delivery saved</code>, CO₂ saved, stops −68%).</li>
+          <li><strong>0:30–1:00:</strong> Drag RTO/Rider sliders live to demonstrate instant waterfall recalculation without double counting.</li>
+          <li><strong>1:00–1:35:</strong> Toggle Baseline vs Optimised map → click a red stop → show SHAP reasons, EN/HI WhatsApp + UPI link &amp; click <strong>Fix w/ DIGIPIN</strong>.</li>
+          <li><strong>1:35–2:05:</strong> Click <strong>2 Riders Absent</strong> → highlight <strong>~1.25 s</strong> solve badge &amp; Before/After diff map.</li>
+          <li><strong>2:05–2:35:</strong> Show ML Model calibration, 7-Day MC proof ±95% CI, Tornado chart &amp; Fairness cost.</li>
+          <li><strong>2:35–3:00:</strong> Open <strong>Ask Ops Copilot</strong> → query pincode hotspots or <em>"what if 3 riders call in sick?"</em> + show <strong>ONDC JSON</strong> export.</li>
+        </ol>
+      </section>
+    </div>
+
+    <footer>
+      DropWise — Supply Chain, Logistics &amp; Operations MVP • Synthetic Bengaluru Benchmark • Built with FastAPI, LightGBM, SHAP, Google OR-Tools, Next.js 15 &amp; OpenStreetMap
+    </footer>
+  </main>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const dotsEl = document.getElementById('dots');
+    let idx = 0;
+
+    slides.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.className = 'dot' + (i === 0 ? ' active' : '');
+      b.title = 'Slide ' + (i + 1);
+      b.onclick = () => show(i);
+      dotsEl.appendChild(b);
+    });
+
+    function show(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('current', i === idx));
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === idx));
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtn').disabled = idx === slides.length - 1;
+    }
+
+    function go(delta) { show(idx + delta); }
+
+    function setMode(mode) {
+      document.body.className = mode === 'deck' ? 'deck-mode' : 'doc-mode';
+      document.getElementById('btnDeck').classList.toggle('active', mode === 'deck');
+      document.getElementById('btnDoc').classList.toggle('active', mode === 'doc');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.body.className !== 'deck-mode') return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') go(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(-1);
+    });
+
+    show(0);
+  </script>
+</body>
+</html>

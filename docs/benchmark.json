@@ -1,0 +1,1321 @@
+{
+  "command": "PYTHONPATH=. python -m sim.benchmark --repeats 5",
+  "runs": [
+    {
+      "seed": 42,
+      "day_name": "Fri",
+      "weather": "rain",
+      "orders": 1000,
+      "stops_before": 1000,
+      "stops_after": 321,
+      "config": {
+        "risk_threshold": 0.0,
+        "use_rider_preferences": true,
+        "vrp_time_limit_ms": 1400,
+        "realised": false
+      },
+      "baseline": {
+        "cost_per_delivery_inr": 65.58,
+        "first_attempt_success_pct": 73.5,
+        "km_per_delivery": 0.587,
+        "stops_per_delivery": 1.0,
+        "on_time_pct": 51.2,
+        "total_km": 536.2,
+        "rider_hours": 171.0,
+        "active_riders": 19,
+        "trips_used": 19
+      },
+      "consol_only": {
+        "cost_per_delivery_inr": 62.56,
+        "first_attempt_success_pct": 76.2,
+        "on_time_pct": 85.1,
+        "total_km": 466.93,
+        "rider_hours": 180.0,
+        "active_riders": 20,
+        "trips_used": 20
+      },
+      "manual_waves": {
+        "cost_per_delivery_inr": 39.96,
+        "first_attempt_success_pct": 77.3,
+        "km_per_delivery": 0.571,
+        "stops_per_delivery": 0.321,
+        "on_time_pct": 98.6,
+        "total_km": 531.36,
+        "rider_hours": 63.0,
+        "active_riders": 7,
+        "trips_used": 19
+      },
+      "vrp_only": {
+        "cost_per_delivery_inr": 42.38,
+        "total_km": 387.12,
+        "rider_hours": 81.0,
+        "active_riders": 9,
+        "on_time_pct": 100.0
+      },
+      "optimised": {
+        "cost_per_delivery_inr": 36.54,
+        "first_attempt_success_pct": 82.2,
+        "km_per_delivery": 0.402,
+        "stops_per_delivery": 0.321,
+        "on_time_pct": 100.0,
+        "total_km": 387.12,
+        "rider_hours": 81.0,
+        "intervention_cost_inr": 3371.0,
+        "active_riders": 9,
+        "trips_used": 24,
+        "capacity_shortfall_parcels": 0,
+        "dropped_stops": 0,
+        "solve_ms": 1404.8
+      },
+      "saving_inr": 3.42,
+      "saving_pct": 8.6,
+      "saving_vs_today_inr": 29.04,
+      "saving_vs_today_pct": 44.3,
+      "saving_vs_consolidated_inr": 26.02
+    },
+    {
+      "seed": 43,
+      "day_name": "Wed",
+      "weather": "clear",
+      "orders": 1000,
+      "stops_before": 1000,
+      "stops_after": 286,
+      "config": {
+        "risk_threshold": 0.0,
+        "use_rider_preferences": true,
+        "vrp_time_limit_ms": 1400,
+        "realised": false
+      },
+      "baseline": {
+        "cost_per_delivery_inr": 56.11,
+        "first_attempt_success_pct": 78.5,
+        "km_per_delivery": 0.505,
+        "stops_per_delivery": 1.0,
+        "on_time_pct": 52.5,
+        "total_km": 474.54,
+        "rider_hours": 171.0,
+        "active_riders": 19,
+        "trips_used": 19
+      },
+      "consol_only": {
+        "cost_per_delivery_inr": 53.64,
+        "first_attempt_success_pct": 81.3,
+        "on_time_pct": 87.4,
+        "total_km": 452.44,
+        "rider_hours": 180.0,
+        "active_riders": 20,
+        "trips_used": 20
+      },
+      "manual_waves": {
+        "cost_per_delivery_inr": 33.67,
+        "first_attempt_success_pct": 82.3,
+        "km_per_delivery": 0.557,
+        "stops_per_delivery": 0.286,
+        "on_time_pct": 99.8,
+        "total_km": 531.3,
+        "rider_hours": 72.0,
+        "active_riders": 8,
+        "trips_used": 20
+      },
+      "vrp_only": {
+        "cost_per_delivery_inr": 37.7,
+        "total_km": 375.55,
+        "rider_hours": 99.0,
+        "active_riders": 11,
+        "on_time_pct": 100.0
+      },
+      "optimised": {
+        "cost_per_delivery_inr": 34.62,
+        "first_attempt_success_pct": 86.2,
+        "km_per_delivery": 0.385,
+        "stops_per_delivery": 0.286,
+        "on_time_pct": 100.0,
+        "total_km": 375.55,
+        "rider_hours": 99.0,
+        "intervention_cost_inr": 3390.0,
+        "active_riders": 11,
+        "trips_used": 24,
+        "capacity_shortfall_parcels": 0,
+        "dropped_stops": 0,
+        "solve_ms": 1491.3
+      },
+      "saving_inr": -0.95,
+      "saving_pct": -2.8,
+      "saving_vs_today_inr": 21.49,
+      "saving_vs_today_pct": 38.3,
+      "saving_vs_consolidated_inr": 19.01
+    },
+    {
+      "seed": 44,
+      "day_name": "Sat",
+      "weather": "clear",
+      "orders": 1000,
+      "stops_before": 1000,
+      "stops_after": 318,
+      "config": {
+        "risk_threshold": 0.0,
+        "use_rider_preferences": true,
+        "vrp_time_limit_ms": 1400,
+        "realised": false
+      },
+      "baseline": {
+        "cost_per_delivery_inr": 60.04,
+        "first_attempt_success_pct": 76.4,
+        "km_per_delivery": 0.571,
+        "stops_per_delivery": 1.0,
+        "on_time_pct": 52.2,
+        "total_km": 530.45,
+        "rider_hours": 171.0,
+        "active_riders": 19,
+        "trips_used": 19
+      },
+      "consol_only": {
+        "cost_per_delivery_inr": 55.65,
+        "first_attempt_success_pct": 79.0,
+        "on_time_pct": 84.6,
+        "total_km": 440.64,
+        "rider_hours": 171.0,
+        "active_riders": 19,
+        "trips_used": 19
+      },
+      "manual_waves": {
+        "cost_per_delivery_inr": 35.02,
+        "first_attempt_success_pct": 80.2,
+        "km_per_delivery": 0.543,
+        "stops_per_delivery": 0.318,
+        "on_time_pct": 100.0,
+        "total_km": 513.09,
+        "rider_hours": 63.0,
+        "active_riders": 7,
+        "trips_used": 19
+      },
+      "vrp_only": {
+        "cost_per_delivery_inr": 37.64,
+        "total_km": 383.99,
+        "rider_hours": 81.0,
+        "active_riders": 9,
+        "on_time_pct": 100.0
+      },
+      "optimised": {
+        "cost_per_delivery_inr": 33.69,
+        "first_attempt_success_pct": 84.3,
+        "km_per_delivery": 0.396,
+        "stops_per_delivery": 0.318,
+        "on_time_pct": 100.0,
+        "total_km": 383.99,
+        "rider_hours": 81.0,
+        "intervention_cost_inr": 3261.0,
+        "active_riders": 9,
+        "trips_used": 24,
+        "capacity_shortfall_parcels": 0,
+        "dropped_stops": 0,
+        "solve_ms": 1592.4
+      },
+      "saving_inr": 1.33,
+      "saving_pct": 3.8,
+      "saving_vs_today_inr": 26.35,
+      "saving_vs_today_pct": 43.9,
+      "saving_vs_consolidated_inr": 21.96
+    },
+    {
+      "seed": 45,
+      "day_name": "Sat",
+      "weather": "clear",
+      "orders": 1000,
+      "stops_before": 1000,
+      "stops_after": 316,
+      "config": {
+        "risk_threshold": 0.0,
+        "use_rider_preferences": true,
+        "vrp_time_limit_ms": 1400,
+        "realised": false
+      },
+      "baseline": {
+        "cost_per_delivery_inr": 61.34,
+        "first_attempt_success_pct": 75.7,
+        "km_per_delivery": 0.557,
+        "stops_per_delivery": 1.0,
+        "on_time_pct": 51.3,
+        "total_km": 515.32,
+        "rider_hours": 171.0,
+        "active_riders": 19,
+        "trips_used": 19
+      },
+      "consol_only": {
+        "cost_per_delivery_inr": 56.67,
+        "first_attempt_success_pct": 78.5,
+        "on_time_pct": 86.4,
+        "total_km": 436.55,
+        "rider_hours": 171.0,
+        "active_riders": 19,
+        "trips_used": 19
+      },
+      "manual_waves": {
+        "cost_per_delivery_inr": 36.25,
+        "first_attempt_success_pct": 79.5,
+        "km_per_delivery": 0.565,
+        "stops_per_delivery": 0.316,
+        "on_time_pct": 99.8,
+        "total_km": 532.13,
+        "rider_hours": 63.0,
+        "active_riders": 7,
+        "trips_used": 21
+      },
+      "vrp_only": {
+        "cost_per_delivery_inr": 41.95,
+        "total_km": 389.86,
+        "rider_hours": 99.0,
+        "active_riders": 11,
+        "on_time_pct": 100.0
+      },
+      "optimised": {
+        "cost_per_delivery_inr": 37.41,
+        "first_attempt_success_pct": 84.0,
+        "km_per_delivery": 0.403,
+        "stops_per_delivery": 0.316,
+        "on_time_pct": 100.0,
+        "total_km": 389.86,
+        "rider_hours": 99.0,
+        "intervention_cost_inr": 3423.0,
+        "active_riders": 11,
+        "trips_used": 24,
+        "capacity_shortfall_parcels": 0,
+        "dropped_stops": 0,
+        "solve_ms": 1535.6
+      },
+      "saving_inr": -1.16,
+      "saving_pct": -3.2,
+      "saving_vs_today_inr": 23.92,
+      "saving_vs_today_pct": 39.0,
+      "saving_vs_consolidated_inr": 19.25
+    },
+    {
+      "seed": 46,
+      "day_name": "Tue",
+      "weather": "rain",
+      "orders": 1000,
+      "stops_before": 1000,
+      "stops_after": 316,
+      "config": {
+        "risk_threshold": 0.0,
+        "use_rider_preferences": true,
+        "vrp_time_limit_ms": 1400,
+        "realised": false
+      },
+      "baseline": {
+        "cost_per_delivery_inr": 64.51,
+        "first_attempt_success_pct": 74.0,
+        "km_per_delivery": 0.578,
+        "stops_per_delivery": 1.0,
+        "on_time_pct": 55.7,
+        "total_km": 529.84,
+        "rider_hours": 171.0,
+        "active_riders": 19,
+        "trips_used": 19
+      },
+      "consol_only": {
+        "cost_per_delivery_inr": 60.09,
+        "first_attempt_success_pct": 76.5,
+        "on_time_pct": 86.0,
+        "total_km": 441.57,
+        "rider_hours": 171.0,
+        "active_riders": 19,
+        "trips_used": 19
+      },
+      "manual_waves": {
+        "cost_per_delivery_inr": 39.4,
+        "first_attempt_success_pct": 77.5,
+        "km_per_delivery": 0.558,
+        "stops_per_delivery": 0.316,
+        "on_time_pct": 99.0,
+        "total_km": 520.16,
+        "rider_hours": 63.0,
+        "active_riders": 7,
+        "trips_used": 20
+      },
+      "vrp_only": {
+        "cost_per_delivery_inr": 41.95,
+        "total_km": 391.08,
+        "rider_hours": 81.0,
+        "active_riders": 9,
+        "on_time_pct": 100.0
+      },
+      "optimised": {
+        "cost_per_delivery_inr": 36.47,
+        "first_attempt_success_pct": 82.1,
+        "km_per_delivery": 0.406,
+        "stops_per_delivery": 0.316,
+        "on_time_pct": 100.0,
+        "total_km": 391.08,
+        "rider_hours": 81.0,
+        "intervention_cost_inr": 3208.0,
+        "active_riders": 9,
+        "trips_used": 24,
+        "capacity_shortfall_parcels": 0,
+        "dropped_stops": 0,
+        "solve_ms": 1475.8
+      },
+      "saving_inr": 2.93,
+      "saving_pct": 7.4,
+      "saving_vs_today_inr": 28.04,
+      "saving_vs_today_pct": 43.5,
+      "saving_vs_consolidated_inr": 23.62
+    }
+  ],
+  "montecarlo": {
+    "n_days": 7,
+    "start_seed": 500,
+    "n_orders_per_day": 1000,
+    "n_riders": 28,
+    "config": {
+      "risk_threshold": 0.0,
+      "use_rider_preferences": true,
+      "vrp_time_limit_ms": 1400,
+      "n_weeks": 200
+    },
+    "daily": [
+      {
+        "seed": 500,
+        "day_name": "Wed",
+        "weather": "clear",
+        "orders": 1000,
+        "stops_before": 1000,
+        "stops_after": 323,
+        "config": {
+          "risk_threshold": 0.0,
+          "use_rider_preferences": true,
+          "vrp_time_limit_ms": 1400,
+          "realised": true
+        },
+        "baseline": {
+          "cost_per_delivery_inr": 60.06,
+          "first_attempt_success_pct": 76.4,
+          "km_per_delivery": 0.55,
+          "stops_per_delivery": 1.0,
+          "on_time_pct": 50.6,
+          "total_km": 510.97,
+          "rider_hours": 171.0,
+          "active_riders": 19,
+          "trips_used": 19
+        },
+        "consol_only": {
+          "cost_per_delivery_inr": 54.68,
+          "first_attempt_success_pct": 79.4,
+          "on_time_pct": 85.8,
+          "total_km": 446.34,
+          "rider_hours": 171.0,
+          "active_riders": 19,
+          "trips_used": 19
+        },
+        "manual_waves": {
+          "cost_per_delivery_inr": 34.4,
+          "first_attempt_success_pct": 80.7,
+          "km_per_delivery": 0.542,
+          "stops_per_delivery": 0.323,
+          "on_time_pct": 99.7,
+          "total_km": 513.31,
+          "rider_hours": 63.0,
+          "active_riders": 7,
+          "trips_used": 20
+        },
+        "vrp_only": {
+          "cost_per_delivery_inr": 36.74,
+          "total_km": 379.88,
+          "rider_hours": 81.0,
+          "active_riders": 9,
+          "on_time_pct": 100.0
+        },
+        "optimised": {
+          "cost_per_delivery_inr": 33.31,
+          "first_attempt_success_pct": 85.3,
+          "km_per_delivery": 0.392,
+          "stops_per_delivery": 0.323,
+          "on_time_pct": 100.0,
+          "total_km": 379.88,
+          "rider_hours": 81.0,
+          "intervention_cost_inr": 3243.0,
+          "active_riders": 9,
+          "trips_used": 24,
+          "capacity_shortfall_parcels": 0,
+          "dropped_stops": 0,
+          "solve_ms": 1506.4
+        },
+        "saving_inr": 1.09,
+        "saving_pct": 3.2,
+        "saving_vs_today_inr": 26.74,
+        "saving_vs_today_pct": 44.5,
+        "saving_vs_consolidated_inr": 21.37
+      },
+      {
+        "seed": 501,
+        "day_name": "Thu",
+        "weather": "heavy_rain",
+        "orders": 1000,
+        "stops_before": 1000,
+        "stops_after": 306,
+        "config": {
+          "risk_threshold": 0.0,
+          "use_rider_preferences": true,
+          "vrp_time_limit_ms": 1400,
+          "realised": true
+        },
+        "baseline": {
+          "cost_per_delivery_inr": 87.33,
+          "first_attempt_success_pct": 65.3,
+          "km_per_delivery": 0.638,
+          "stops_per_delivery": 1.0,
+          "on_time_pct": 53.4,
+          "total_km": 547.55,
+          "rider_hours": 180.0,
+          "active_riders": 20,
+          "trips_used": 20
+        },
+        "consol_only": {
+          "cost_per_delivery_inr": 82.21,
+          "first_attempt_success_pct": 68.0,
+          "on_time_pct": 87.0,
+          "total_km": 451.42,
+          "rider_hours": 180.0,
+          "active_riders": 20,
+          "trips_used": 20
+        },
+        "manual_waves": {
+          "cost_per_delivery_inr": 57.94,
+          "first_attempt_success_pct": 68.8,
+          "km_per_delivery": 0.63,
+          "stops_per_delivery": 0.306,
+          "on_time_pct": 96.4,
+          "total_km": 551.94,
+          "rider_hours": 63.0,
+          "active_riders": 7,
+          "trips_used": 20
+        },
+        "vrp_only": {
+          "cost_per_delivery_inr": 61.97,
+          "total_km": 381.96,
+          "rider_hours": 90.0,
+          "active_riders": 10,
+          "on_time_pct": 100.0
+        },
+        "optimised": {
+          "cost_per_delivery_inr": 49.46,
+          "first_attempt_success_pct": 75.1,
+          "km_per_delivery": 0.411,
+          "stops_per_delivery": 0.306,
+          "on_time_pct": 100.0,
+          "total_km": 381.96,
+          "rider_hours": 90.0,
+          "intervention_cost_inr": 3360.0,
+          "active_riders": 10,
+          "trips_used": 24,
+          "capacity_shortfall_parcels": 0,
+          "dropped_stops": 0,
+          "solve_ms": 1552.7
+        },
+        "saving_inr": 8.48,
+        "saving_pct": 14.6,
+        "saving_vs_today_inr": 37.87,
+        "saving_vs_today_pct": 43.4,
+        "saving_vs_consolidated_inr": 32.75
+      },
+      {
+        "seed": 502,
+        "day_name": "Wed",
+        "weather": "clear",
+        "orders": 1000,
+        "stops_before": 1000,
+        "stops_after": 337,
+        "config": {
+          "risk_threshold": 0.0,
+          "use_rider_preferences": true,
+          "vrp_time_limit_ms": 1400,
+          "realised": true
+        },
+        "baseline": {
+          "cost_per_delivery_inr": 58.06,
+          "first_attempt_success_pct": 77.1,
+          "km_per_delivery": 0.552,
+          "stops_per_delivery": 1.0,
+          "on_time_pct": 50.2,
+          "total_km": 516.95,
+          "rider_hours": 171.0,
+          "active_riders": 19,
+          "trips_used": 19
+        },
+        "consol_only": {
+          "cost_per_delivery_inr": 52.78,
+          "first_attempt_success_pct": 80.3,
+          "on_time_pct": 83.5,
+          "total_km": 440.46,
+          "rider_hours": 171.0,
+          "active_riders": 19,
+          "trips_used": 19
+        },
+        "manual_waves": {
+          "cost_per_delivery_inr": 32.69,
+          "first_attempt_success_pct": 81.5,
+          "km_per_delivery": 0.529,
+          "stops_per_delivery": 0.337,
+          "on_time_pct": 98.2,
+          "total_km": 504.44,
+          "rider_hours": 63.0,
+          "active_riders": 7,
+          "trips_used": 19
+        },
+        "vrp_only": {
+          "cost_per_delivery_inr": 36.84,
+          "total_km": 374.19,
+          "rider_hours": 90.0,
+          "active_riders": 10,
+          "on_time_pct": 100.0
+        },
+        "optimised": {
+          "cost_per_delivery_inr": 34.13,
+          "first_attempt_success_pct": 84.9,
+          "km_per_delivery": 0.385,
+          "stops_per_delivery": 0.337,
+          "on_time_pct": 100.0,
+          "total_km": 374.19,
+          "rider_hours": 90.0,
+          "intervention_cost_inr": 3204.0,
+          "active_riders": 10,
+          "trips_used": 24,
+          "capacity_shortfall_parcels": 0,
+          "dropped_stops": 0,
+          "solve_ms": 1626.5
+        },
+        "saving_inr": -1.44,
+        "saving_pct": -4.4,
+        "saving_vs_today_inr": 23.93,
+        "saving_vs_today_pct": 41.2,
+        "saving_vs_consolidated_inr": 18.65
+      },
+      {
+        "seed": 503,
+        "day_name": "Sat",
+        "weather": "clear",
+        "orders": 1000,
+        "stops_before": 1000,
+        "stops_after": 344,
+        "config": {
+          "risk_threshold": 0.0,
+          "use_rider_preferences": true,
+          "vrp_time_limit_ms": 1400,
+          "realised": true
+        },
+        "baseline": {
+          "cost_per_delivery_inr": 58.53,
+          "first_attempt_success_pct": 75.9,
+          "km_per_delivery": 0.569,
+          "stops_per_delivery": 1.0,
+          "on_time_pct": 50.2,
+          "total_km": 534.03,
+          "rider_hours": 171.0,
+          "active_riders": 19,
+          "trips_used": 19
+        },
+        "consol_only": {
+          "cost_per_delivery_inr": 56.21,
+          "first_attempt_success_pct": 79.3,
+          "on_time_pct": 85.2,
+          "total_km": 469.9,
+          "rider_hours": 180.0,
+          "active_riders": 20,
+          "trips_used": 20
+        },
+        "manual_waves": {
+          "cost_per_delivery_inr": 34.91,
+          "first_attempt_success_pct": 80.4,
+          "km_per_delivery": 0.573,
+          "stops_per_delivery": 0.344,
+          "on_time_pct": 99.2,
+          "total_km": 541.6,
+          "rider_hours": 63.0,
+          "active_riders": 7,
+          "trips_used": 21
+        },
+        "vrp_only": {
+          "cost_per_delivery_inr": 38.72,
+          "total_km": 384.52,
+          "rider_hours": 90.0,
+          "active_riders": 10,
+          "on_time_pct": 100.0
+        },
+        "optimised": {
+          "cost_per_delivery_inr": 34.66,
+          "first_attempt_success_pct": 84.7,
+          "km_per_delivery": 0.395,
+          "stops_per_delivery": 0.344,
+          "on_time_pct": 100.0,
+          "total_km": 384.52,
+          "rider_hours": 90.0,
+          "intervention_cost_inr": 3553.0,
+          "active_riders": 10,
+          "trips_used": 24,
+          "capacity_shortfall_parcels": 0,
+          "dropped_stops": 0,
+          "solve_ms": 1534.1
+        },
+        "saving_inr": 0.25,
+        "saving_pct": 0.7,
+        "saving_vs_today_inr": 23.87,
+        "saving_vs_today_pct": 40.8,
+        "saving_vs_consolidated_inr": 21.55
+      },
+      {
+        "seed": 504,
+        "day_name": "Mon",
+        "weather": "clear",
+        "orders": 1000,
+        "stops_before": 1000,
+        "stops_after": 303,
+        "config": {
+          "risk_threshold": 0.0,
+          "use_rider_preferences": true,
+          "vrp_time_limit_ms": 1400,
+          "realised": true
+        },
+        "baseline": {
+          "cost_per_delivery_inr": 53.94,
+          "first_attempt_success_pct": 79.9,
+          "km_per_delivery": 0.534,
+          "stops_per_delivery": 1.0,
+          "on_time_pct": 49.5,
+          "total_km": 505.3,
+          "rider_hours": 171.0,
+          "active_riders": 19,
+          "trips_used": 19
+        },
+        "consol_only": {
+          "cost_per_delivery_inr": 50.91,
+          "first_attempt_success_pct": 81.8,
+          "on_time_pct": 86.5,
+          "total_km": 437.0,
+          "rider_hours": 171.0,
+          "active_riders": 19,
+          "trips_used": 19
+        },
+        "manual_waves": {
+          "cost_per_delivery_inr": 30.62,
+          "first_attempt_success_pct": 83.3,
+          "km_per_delivery": 0.549,
+          "stops_per_delivery": 0.303,
+          "on_time_pct": 100.0,
+          "total_km": 525.86,
+          "rider_hours": 63.0,
+          "active_riders": 7,
+          "trips_used": 20
+        },
+        "vrp_only": {
+          "cost_per_delivery_inr": 36.18,
+          "total_km": 363.83,
+          "rider_hours": 99.0,
+          "active_riders": 11,
+          "on_time_pct": 100.0
+        },
+        "optimised": {
+          "cost_per_delivery_inr": 33.39,
+          "first_attempt_success_pct": 86.2,
+          "km_per_delivery": 0.372,
+          "stops_per_delivery": 0.303,
+          "on_time_pct": 100.0,
+          "total_km": 363.83,
+          "rider_hours": 99.0,
+          "intervention_cost_inr": 2952.0,
+          "active_riders": 11,
+          "trips_used": 24,
+          "capacity_shortfall_parcels": 0,
+          "dropped_stops": 0,
+          "solve_ms": 1566.4
+        },
+        "saving_inr": -2.76,
+        "saving_pct": -9.0,
+        "saving_vs_today_inr": 20.56,
+        "saving_vs_today_pct": 38.1,
+        "saving_vs_consolidated_inr": 17.53
+      },
+      {
+        "seed": 505,
+        "day_name": "Wed",
+        "weather": "rain",
+        "orders": 1000,
+        "stops_before": 1000,
+        "stops_after": 284,
+        "config": {
+          "risk_threshold": 0.0,
+          "use_rider_preferences": true,
+          "vrp_time_limit_ms": 1400,
+          "realised": true
+        },
+        "baseline": {
+          "cost_per_delivery_inr": 63.97,
+          "first_attempt_success_pct": 76.0,
+          "km_per_delivery": 0.569,
+          "stops_per_delivery": 1.0,
+          "on_time_pct": 53.1,
+          "total_km": 519.63,
+          "rider_hours": 171.0,
+          "active_riders": 19,
+          "trips_used": 19
+        },
+        "consol_only": {
+          "cost_per_delivery_inr": 59.83,
+          "first_attempt_success_pct": 78.1,
+          "on_time_pct": 88.5,
+          "total_km": 463.59,
+          "rider_hours": 180.0,
+          "active_riders": 20,
+          "trips_used": 20
+        },
+        "manual_waves": {
+          "cost_per_delivery_inr": 37.32,
+          "first_attempt_success_pct": 78.9,
+          "km_per_delivery": 0.585,
+          "stops_per_delivery": 0.284,
+          "on_time_pct": 99.3,
+          "total_km": 549.01,
+          "rider_hours": 63.0,
+          "active_riders": 7,
+          "trips_used": 20
+        },
+        "vrp_only": {
+          "cost_per_delivery_inr": 41.34,
+          "total_km": 371.72,
+          "rider_hours": 90.0,
+          "active_riders": 10,
+          "on_time_pct": 100.0
+        },
+        "optimised": {
+          "cost_per_delivery_inr": 36.09,
+          "first_attempt_success_pct": 83.3,
+          "km_per_delivery": 0.384,
+          "stops_per_delivery": 0.284,
+          "on_time_pct": 100.0,
+          "total_km": 371.72,
+          "rider_hours": 90.0,
+          "intervention_cost_inr": 2999.0,
+          "active_riders": 10,
+          "trips_used": 24,
+          "capacity_shortfall_parcels": 0,
+          "dropped_stops": 0,
+          "solve_ms": 1472.9
+        },
+        "saving_inr": 1.23,
+        "saving_pct": 3.3,
+        "saving_vs_today_inr": 27.88,
+        "saving_vs_today_pct": 43.6,
+        "saving_vs_consolidated_inr": 23.74
+      },
+      {
+        "seed": 506,
+        "day_name": "Thu",
+        "weather": "clear",
+        "orders": 1000,
+        "stops_before": 1000,
+        "stops_after": 327,
+        "config": {
+          "risk_threshold": 0.0,
+          "use_rider_preferences": true,
+          "vrp_time_limit_ms": 1400,
+          "realised": true
+        },
+        "baseline": {
+          "cost_per_delivery_inr": 59.66,
+          "first_attempt_success_pct": 77.7,
+          "km_per_delivery": 0.607,
+          "stops_per_delivery": 1.0,
+          "on_time_pct": 51.2,
+          "total_km": 567.79,
+          "rider_hours": 180.0,
+          "active_riders": 20,
+          "trips_used": 20
+        },
+        "consol_only": {
+          "cost_per_delivery_inr": 55.65,
+          "first_attempt_success_pct": 80.1,
+          "on_time_pct": 85.6,
+          "total_km": 468.99,
+          "rider_hours": 180.0,
+          "active_riders": 20,
+          "trips_used": 20
+        },
+        "manual_waves": {
+          "cost_per_delivery_inr": 33.57,
+          "first_attempt_success_pct": 81.6,
+          "km_per_delivery": 0.585,
+          "stops_per_delivery": 0.327,
+          "on_time_pct": 99.1,
+          "total_km": 555.32,
+          "rider_hours": 63.0,
+          "active_riders": 7,
+          "trips_used": 21
+        },
+        "vrp_only": {
+          "cost_per_delivery_inr": 39.24,
+          "total_km": 407.18,
+          "rider_hours": 99.0,
+          "active_riders": 11,
+          "on_time_pct": 100.0
+        },
+        "optimised": {
+          "cost_per_delivery_inr": 35.3,
+          "first_attempt_success_pct": 86.2,
+          "km_per_delivery": 0.418,
+          "stops_per_delivery": 0.327,
+          "on_time_pct": 100.0,
+          "total_km": 407.18,
+          "rider_hours": 99.0,
+          "intervention_cost_inr": 3582.0,
+          "active_riders": 11,
+          "trips_used": 24,
+          "capacity_shortfall_parcels": 0,
+          "dropped_stops": 0,
+          "solve_ms": 1529.7
+        },
+        "saving_inr": -1.73,
+        "saving_pct": -5.2,
+        "saving_vs_today_inr": 24.35,
+        "saving_vs_today_pct": 40.8,
+        "saving_vs_consolidated_inr": 20.35
+      }
+    ],
+    "summary": {
+      "cost_per_delivery_inr": {
+        "baseline": {
+          "mean": 63.08,
+          "ci95": 8.22,
+          "low": 54.86,
+          "high": 71.3
+        },
+        "manual_waves": {
+          "mean": 37.35,
+          "ci95": 6.9,
+          "low": 30.45,
+          "high": 44.25
+        },
+        "optimised": {
+          "mean": 36.62,
+          "ci95": 4.26,
+          "low": 32.36,
+          "high": 40.88
+        }
+      },
+      "first_attempt_success_pct": {
+        "baseline": {
+          "mean": 75.47,
+          "ci95": 3.47,
+          "low": 72.0,
+          "high": 78.95
+        },
+        "manual_waves": {
+          "mean": 79.31,
+          "ci95": 3.57,
+          "low": 75.74,
+          "high": 82.89
+        },
+        "optimised": {
+          "mean": 83.67,
+          "ci95": 2.89,
+          "low": 80.78,
+          "high": 86.57
+        }
+      },
+      "km_per_delivery": {
+        "baseline": {
+          "mean": 0.57,
+          "ci95": 0.03,
+          "low": 0.55,
+          "high": 0.6
+        },
+        "manual_waves": {
+          "mean": 0.57,
+          "ci95": 0.03,
+          "low": 0.55,
+          "high": 0.6
+        },
+        "optimised": {
+          "mean": 0.39,
+          "ci95": 0.01,
+          "low": 0.38,
+          "high": 0.41
+        }
+      },
+      "stops_per_delivery": {
+        "baseline": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "optimised": {
+          "mean": 0.32,
+          "ci95": 0.02,
+          "low": 0.3,
+          "high": 0.33
+        }
+      },
+      "on_time_pct": {
+        "baseline": {
+          "mean": 51.17,
+          "ci95": 1.12,
+          "low": 50.05,
+          "high": 52.29
+        },
+        "manual_waves": {
+          "mean": 98.84,
+          "ci95": 0.9,
+          "low": 97.94,
+          "high": 99.74
+        },
+        "optimised": {
+          "mean": 100.0,
+          "ci95": 0.0,
+          "low": 100.0,
+          "high": 100.0
+        }
+      },
+      "saving_per_delivery_inr": {
+        "mean": 0.73,
+        "ci95": 2.77,
+        "low": -2.03,
+        "high": 3.5
+      },
+      "saving_pct": {
+        "mean": 0.46,
+        "ci95": 5.74,
+        "low": -5.29,
+        "high": 6.2
+      },
+      "saving_vs_today_inr": {
+        "mean": 26.46,
+        "ci95": 4.11,
+        "low": 22.35,
+        "high": 30.57
+      }
+    },
+    "weekly_paired": {
+      "n_weeks": 200,
+      "days_per_week": 7,
+      "baseline_label": "(c) Manual 3 waves",
+      "mean_saving_per_delivery_inr": 0.18,
+      "p5_saving_per_delivery_inr": -0.54,
+      "p95_saving_per_delivery_inr": 0.9,
+      "min_saving_per_delivery_inr": -1.07,
+      "max_saving_per_delivery_inr": 1.38,
+      "mean_baseline_cpd_inr": 36.34,
+      "mean_dropwise_cpd_inr": 36.16,
+      "dropwise_cheaper_pct": 69.5,
+      "histogram": [
+        {
+          "bin_label": "-1.07",
+          "bin_min": -1.07,
+          "bin_max": -0.92,
+          "count": 1,
+          "is_saving": false
+        },
+        {
+          "bin_label": "-0.92",
+          "bin_min": -0.92,
+          "bin_max": -0.77,
+          "count": 4,
+          "is_saving": false
+        },
+        {
+          "bin_label": "-0.77",
+          "bin_min": -0.77,
+          "bin_max": -0.61,
+          "count": 4,
+          "is_saving": false
+        },
+        {
+          "bin_label": "-0.61",
+          "bin_min": -0.61,
+          "bin_max": -0.46,
+          "count": 4,
+          "is_saving": false
+        },
+        {
+          "bin_label": "-0.46",
+          "bin_min": -0.46,
+          "bin_max": -0.31,
+          "count": 10,
+          "is_saving": false
+        },
+        {
+          "bin_label": "-0.31",
+          "bin_min": -0.31,
+          "bin_max": -0.16,
+          "count": 17,
+          "is_saving": false
+        },
+        {
+          "bin_label": "-0.16",
+          "bin_min": -0.16,
+          "bin_max": -0.0,
+          "count": 21,
+          "is_saving": false
+        },
+        {
+          "bin_label": "-0.00",
+          "bin_min": -0.0,
+          "bin_max": 0.15,
+          "count": 30,
+          "is_saving": true
+        },
+        {
+          "bin_label": "0.15",
+          "bin_min": 0.15,
+          "bin_max": 0.3,
+          "count": 30,
+          "is_saving": true
+        },
+        {
+          "bin_label": "0.30",
+          "bin_min": 0.3,
+          "bin_max": 0.46,
+          "count": 28,
+          "is_saving": true
+        },
+        {
+          "bin_label": "0.46",
+          "bin_min": 0.46,
+          "bin_max": 0.61,
+          "count": 22,
+          "is_saving": true
+        },
+        {
+          "bin_label": "0.61",
+          "bin_min": 0.61,
+          "bin_max": 0.76,
+          "count": 12,
+          "is_saving": true
+        },
+        {
+          "bin_label": "0.76",
+          "bin_min": 0.76,
+          "bin_max": 0.92,
+          "count": 8,
+          "is_saving": true
+        },
+        {
+          "bin_label": "0.92",
+          "bin_min": 0.92,
+          "bin_max": 1.07,
+          "count": 8,
+          "is_saving": true
+        },
+        {
+          "bin_label": "1.07",
+          "bin_min": 1.07,
+          "bin_max": 1.22,
+          "count": 0,
+          "is_saving": true
+        },
+        {
+          "bin_label": "1.22",
+          "bin_min": 1.22,
+          "bin_max": 1.38,
+          "count": 1,
+          "is_saving": true
+        }
+      ]
+    }
+  },
+  "ml_metrics": {
+    "model_type": "LightGBM",
+    "calibration_method": "isotonic",
+    "train_rows": 10000,
+    "calibration_rows": 3000,
+    "test_rows": 3000,
+    "test_prevalence": 0.202,
+    "roc_auc": 0.7227,
+    "pr_auc": 0.3874,
+    "brier_uncalibrated": 0.1432,
+    "brier_calibrated": 0.1438,
+    "calibration_curve_uncalibrated": [
+      {
+        "bin_center": 0.05,
+        "mean_predicted": 0.0714,
+        "observed_rate": 0.0749,
+        "count": 1042
+      },
+      {
+        "bin_center": 0.15,
+        "mean_predicted": 0.1441,
+        "observed_rate": 0.1646,
+        "count": 875
+      },
+      {
+        "bin_center": 0.25,
+        "mean_predicted": 0.2469,
+        "observed_rate": 0.2812,
+        "count": 569
+      },
+      {
+        "bin_center": 0.35,
+        "mean_predicted": 0.3443,
+        "observed_rate": 0.3894,
+        "count": 303
+      },
+      {
+        "bin_center": 0.45,
+        "mean_predicted": 0.4399,
+        "observed_rate": 0.4412,
+        "count": 136
+      },
+      {
+        "bin_center": 0.55,
+        "mean_predicted": 0.5443,
+        "observed_rate": 0.5833,
+        "count": 24
+      },
+      {
+        "bin_center": 0.65,
+        "mean_predicted": 0.6389,
+        "observed_rate": 0.62,
+        "count": 50
+      },
+      {
+        "bin_center": 0.75,
+        "mean_predicted": 0.7044,
+        "observed_rate": 1.0,
+        "count": 1
+      }
+    ],
+    "calibration_curve_calibrated": [
+      {
+        "bin_center": 0.05,
+        "mean_predicted": 0.0825,
+        "observed_rate": 0.0699,
+        "count": 830
+      },
+      {
+        "bin_center": 0.15,
+        "mean_predicted": 0.1426,
+        "observed_rate": 0.1538,
+        "count": 949
+      },
+      {
+        "bin_center": 0.25,
+        "mean_predicted": 0.2571,
+        "observed_rate": 0.24,
+        "count": 675
+      },
+      {
+        "bin_center": 0.35,
+        "mean_predicted": 0.3771,
+        "observed_rate": 0.3417,
+        "count": 199
+      },
+      {
+        "bin_center": 0.45,
+        "mean_predicted": 0.4621,
+        "observed_rate": 0.48,
+        "count": 150
+      },
+      {
+        "bin_center": 0.55,
+        "mean_predicted": 0.5285,
+        "observed_rate": 0.4571,
+        "count": 140
+      },
+      {
+        "bin_center": 0.65,
+        "mean_predicted": 0.6538,
+        "observed_rate": 0.4737,
+        "count": 19
+      },
+      {
+        "bin_center": 0.75,
+        "mean_predicted": 0.7329,
+        "observed_rate": 0.0,
+        "count": 1
+      },
+      {
+        "bin_center": 0.85,
+        "mean_predicted": 0.8235,
+        "observed_rate": 0.7297,
+        "count": 37
+      }
+    ],
+    "global_shap": [
+      {
+        "feature": "is_cod",
+        "mean_abs_shap": 0.4427
+      },
+      {
+        "feature": "prior_failures",
+        "mean_abs_shap": 0.2535
+      },
+      {
+        "feature": "address_quality_score",
+        "mean_abs_shap": 0.2137
+      },
+      {
+        "feature": "cod_x_high_value",
+        "mean_abs_shap": 0.1255
+      },
+      {
+        "feature": "past_failure_rate",
+        "mean_abs_shap": 0.1034
+      },
+      {
+        "feature": "is_evening_slot",
+        "mean_abs_shap": 0.0915
+      },
+      {
+        "feature": "pincode_fail_rate",
+        "mean_abs_shap": 0.0667
+      },
+      {
+        "feature": "order_value_inr",
+        "mean_abs_shap": 0.0454
+      },
+      {
+        "feature": "is_landmark_only",
+        "mean_abs_shap": 0.0326
+      },
+      {
+        "feature": "is_weekend",
+        "mean_abs_shap": 0.0173
+      },
+      {
+        "feature": "is_afternoon_slot",
+        "mean_abs_shap": 0.0058
+      },
+      {
+        "feature": "is_partial_address",
+        "mean_abs_shap": 0.0045
+      },
+      {
+        "feature": "is_society",
+        "mean_abs_shap": 0.0018
+      },
+      {
+        "feature": "is_morning_slot",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "weather_severity",
+        "mean_abs_shap": 0.0
+      }
+    ],
+    "feature_columns": [
+      "is_cod",
+      "address_quality_score",
+      "is_landmark_only",
+      "is_partial_address",
+      "prior_failures",
+      "past_failure_rate",
+      "is_evening_slot",
+      "is_afternoon_slot",
+      "is_morning_slot",
+      "order_value_inr",
+      "cod_x_high_value",
+      "pincode_fail_rate",
+      "weather_severity",
+      "is_weekend",
+      "is_society"
+    ]
+  }
+}

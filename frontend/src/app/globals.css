@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Crisp Indian Gov / DPI Light Theme (Default) */
+  --canvas: #f2f5fa;
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --border: #cbd5e1;
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #0b3d91; /* Ashoka Navy */
+  --gov-navy: #0b3d91;
+  --gov-saffron: #e67e00;
+  --gov-green: #138808;
+}
+
+.dark {
+  --canvas: #0b1220;
+  --surface: #131c2e;
+  --surface-2: #1c2840;
+  --border: #2c3c59;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --gov-navy: #1d4ed8;
+  --gov-saffron: #f59e0b;
+  --gov-green: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-feature-settings: "tnum" on, "lnum" on;
+  -webkit-font-smoothing: antialiased;
+}
+
+input[type="range"] {
+  accent-color: #0b3d91;
+  height: 8px;
+}
+
+.dark input[type="range"] {
+  accent-color: #38bdf8;
+}
+
+/* Big accessible government portal button feel */
+.gov-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B3D91] hover:bg-[#082d6e] text-white font-bold shadow-md transition active:scale-[0.99] disabled:opacity-50;
+}
+
+.gov-btn-green {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#138808] hover:bg-[#0f6b06] text-white font-bold shadow-md transition active:scale-[0.99] disabled:opacity-50;
+}
+
+.gov-btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#0B3D91]/25 bg-surface hover:bg-[#0B3D91]/5 hover:border-[#0B3D91] text-ink font-semibold transition active:scale-[0.99] disabled:opacity-50;
+}
+
+.dark .gov-btn-outline {
+  @apply border-slate-600 hover:border-sky-400 hover:bg-sky-500/10;
+}
+
+/* Subtle tricolor ribbon */
+.tricolor-bar {
+  height: 5px;
+  background: linear-gradient(90deg, #ff9933 0%, #ff9933 33.33%, #ffffff 33.33%, #ffffff 66.66%, #138808 66.66%, #138808 100%);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 9px !important;
+  opacity: 0.75;
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
