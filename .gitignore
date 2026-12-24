@@ -25,3 +25,6 @@ frontend/next-env.d.ts
 *.log
 .vscode/
 .idea/
+
+# Large local video exports (kept on disk for submission)
+docs/DropWise_Walkthrough.mp4
